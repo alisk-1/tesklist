@@ -23,6 +23,21 @@ function adicionarTarefa(texto, status = 'pendente') {
   listaTarefas.append(item);
 }
 
+// Lê as tarefas salvas no navegador. Se não houver nada (null), se o valor estiver
+// corrompido ou se o navegador bloquear o armazenamento, começa com a lista vazia.
+function lerTarefasSalvas() {
+  try {
+    const dados = JSON.parse(localStorage.getItem('tarefas'));
+    return Array.isArray(dados) ? dados.filter((t) => typeof t?.texto === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+const tarefasSalvas = lerTarefasSalvas();
+// Carregar só desenha (não salva de novo), por isso recarregar não duplica.
+tarefasSalvas.forEach((t) => adicionarTarefa(t.texto, t.status));
+
 formTarefa.addEventListener('submit', (evento) => {
   evento.preventDefault();
   const texto = campoTarefa.value.trim();
@@ -41,6 +56,13 @@ formTarefa.addEventListener('submit', (evento) => {
   // atraso simulado pedido no enunciado, só para o spinner aparecer
   setTimeout(() => {
     adicionarTarefa(texto);
+    tarefasSalvas.push({ texto, status: 'pendente' });
+    try {
+      localStorage.setItem('tarefas', JSON.stringify(tarefasSalvas));
+    } catch {
+      // o erro não é do que a pessoa digitou, por isso o campo não recebe aria-invalid
+      erroTarefa.textContent = 'A tarefa foi adicionada, mas não pôde ser salva neste navegador.';
+    }
     botaoAdicionar.disabled = false;
     botaoAdicionar.classList.remove('carregando');
     formTarefa.reset();
