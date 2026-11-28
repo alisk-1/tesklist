@@ -3,6 +3,12 @@
 Todas as mudanças importantes do Task List ficam registradas aqui.
 O número da versão segue o formato A.B.C (MAJOR.MINOR.PATCH).
 
+## [Unreleased]
+
+### Adicionado
+- Botão de modo escuro no cabeçalho. A escolha fica salva no navegador e, sem escolha salva,
+  o site segue o tema do sistema.
+
 ## [1.0.1] - 2026-11-27
 
 ### Corrigido

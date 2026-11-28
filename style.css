@@ -207,3 +207,77 @@ body {
 .lista-tarefas[data-filtro="concluida"] .tarefa:not(:has(.status-concluida)) {
   display: none;
 }
+
+/* Botão de modo escuro no cabeçalho */
+.botao-tema {
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.botao-tema:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.botao-tema:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Modo escuro: a classe "escuro" fica no <html> (ver tema.js). Só troca as cores;
+   contraste AA (4,5:1 ou mais) para texto, erro, campo e filtro. */
+.escuro {
+  color-scheme: dark;
+}
+
+.escuro body {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+.escuro .tarefa {
+  background: #1f2937;
+  box-shadow: 0 0 0 1px #374151;
+}
+
+.escuro .form-tarefa input {
+  background: #1f2937;
+  border-color: #78808c;
+  color: #f3f4f6;
+}
+
+.escuro .form-tarefa input::placeholder {
+  color: #9ca3af;
+}
+
+.escuro .form-tarefa input[aria-invalid="true"] {
+  border-color: #fca5a5;
+}
+
+.escuro .erro {
+  color: #fca5a5;
+}
+
+.escuro .filtro {
+  background: #1f2937;
+  border-color: #78808c;
+  color: #f3f4f6;
+}
+
+.escuro .filtro:hover {
+  background: #374151;
+}
+
+/* repete o estado ativo: sem isso, a regra acima (mesma força) apagaria o vermelho */
+.escuro .filtro[aria-pressed="true"] {
+  background: #ab1717;
+  border-color: #ab1717;
+  color: #fff;
+}
